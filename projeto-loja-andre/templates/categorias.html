@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja do mestre André</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(to right, #1f1f1f, #3b3b3b, #1f1f1f);
+      min-height:100vh;
+      display:flex;
+      color:white;
+    }
+
+    /* MENU */
+
+    .sidebar{
+      width:260px;
+      background:#2a2a2a;
+      padding:30px 20px;
+      box-shadow:5px 0 20px rgba(0,0,0,0.3);
+    }
+
+    .logo{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    .logo h1{
+      font-size:38px;
+    }
+
+    .logo p{
+      color:#bdbdbd;
+      letter-spacing:2px;
+      margin-top:5px;
+    }
+
+    .menu{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    .menu button{
+      background:#7a7a7a;
+      border:none;
+      padding:16px;
+      border-radius:12px;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .menu button:hover{
+      background:#1f1f1f;
+      transform:translateX(5px);
+    }
+
+    /* CONTEÚDO */
+
+    .content{
+      flex:1;
+      padding:30px;
+    }
+
+    .topbar{
+      background:#7a7a7a;
+      padding:20px;
+      border-radius:20px;
+      margin-bottom:30px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.3);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:15px;
+    }
+
+    .topbar h2{
+      font-size:32px;
+    }
+
+    .search{
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      width:250px;
+      outline:none;
+      font-size:16px;
+      background:#d1d1d1;
+    }
+
+    /* CATEGORIAS */
+
+    .categories{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+      gap:25px;
+    }
+
+    .category-card{
+      background:#7a7a7a;
+      border-radius:20px;
+      padding:30px;
+      text-align:center;
+      box-shadow:0 10px 20px rgba(0,0,0,0.3);
+      transition:0.3s;
+    }
+
+    .category-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .icon{
+      font-size:70px;
+      margin-bottom:20px;
+    }
+
+    .category-card h3{
+      font-size:28px;
+      margin-bottom:10px;
+    }
+
+    .category-card p{
+      color:#e0e0e0;
+      margin-bottom:25px;
+      line-height:1.5;
+    }
+
+    .btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:#1f1f1f;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:black;
+    }
+
+    /* RESPONSIVO */
+
+    @media(max-width:900px){
+
+      body{
+        flex-direction:column;
+      }
+
+      .sidebar{
+        width:100%;
+      }
+
+      .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .search{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- MENU -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h1>Loja do mestre André</h1>
+      <p>Crie seu propio estilo</p>
+    </div>
+
+    <div class="menu">
+      <button>Dashboard</button>
+      <button>Produtos</button>
+      <button>Categorias</button>
+      <button>Pedidos</button>
+      <button>Sair</button>
+    </div>
+
+  </aside>
+
+  <!-- CONTEÚDO -->
+
+  <main class="content">
+
+    <div class="topbar">
+
+      <h2>Categorias</h2>
+
+      <input 
+        type="text"
+        class="search"
+        id="searchInput"
+        placeholder="Pesquisar categoria..."
+      >
+
+    </div>
+
+    <!-- CATEGORIAS -->
+
+    <div class="categories" id="categoriesContainer">
+
+      <!-- CARD 1 -->
+
+      <div class="category-card">
+
+        <div class="icon">👕</div>
+
+        <h3>Masculino</h3>
+
+        <p>
+          Camisetas, calças, jaquetas e acessórios masculinos.
+        </p>
+
+        <button class="btn">
+          Ver Produtos
+        </button>
+
+      </div>
+
+      <!-- CARD 2 -->
+
+      <div class="category-card">
+
+        <div class="icon">👗</div>
+
+        <h3>Feminino</h3>
+
+        <p>
+          Moda feminina moderna com vestidos, blusas e muito mais.
+        </p>
+
+        <button class="btn">
+          Ver Produtos
+        </button>
+
+      </div>
+
+      <!-- CARD 3 -->
+
+      <div class="category-card">
+
+        <div class="icon">👟</div>
+
+        <h3>Calçados</h3>
+
+        <p>
+          Tênis, botas e sapatos para todos os estilos.
+        </p>
+
+        <button class="btn">
+          Ver Produtos
+        </button>
+
+      </div>
+
+      <!-- CARD 4 -->
+
+      <div class="category-card">
+
+        <div class="icon">🧢</div>
+
+        <h3>Acessórios</h3>
+
+        <p>
+          Bonés, correntes, bolsas e acessórios exclusivos.
+        </p>
+
+        <button class="btn">
+          Ver Produtos
+        </button>
+
+      </div>
+
+      <!-- CARD 5 -->
+
+      <div class="category-card">
+
+        <div class="icon">🧥</div>
+
+        <h3>Streetwear</h3>
+
+        <p>
+          Moda urbana com peças estilosas e modernas.
+        </p>
+
+        <button class="btn">
+          Ver Produtos
+        </button>
+
+      </div>
+
+      <!-- CARD 6 -->
+
+      <div class="category-card">
+
+        <div class="icon">🏷️</div>
+
+        <h3>Promoções</h3>
+
+        <p>
+          Produtos com descontos especiais e ofertas exclusivas.
+        </p>
+
+        <button class="btn">
+          Ver Produtos
+        </button>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+
+    const searchInput = document.getElementById("searchInput");
+    const cards = document.querySelectorAll(".category-card");
+
+    searchInput.addEventListener("keyup", () => {
+
+      const value = searchInput.value.toLowerCase();
+
+      cards.forEach(card => {
+
+        const title = card.querySelector("h3")
+        .innerText.toLowerCase();
+
+        if(title.includes(value)){
+          card.style.display = "block";
+        }else{
+          card.style.display = "none";
+        }
+
+      });
+
+    });
+
+    const buttons = document.querySelectorAll(".btn");
+
+    buttons.forEach(btn => {
+
+      btn.addEventListener("click", () => {
+
+        alert("Abrindo categoria...");
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>

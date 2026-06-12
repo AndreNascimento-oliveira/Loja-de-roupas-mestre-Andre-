@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contato - Loja do Mestre André</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(to right,#1f1f1f,#3b3b3b,#1f1f1f);
+    min-height:100vh;
+    color:white;
+}
+
+/* HEADER */
+
+header{
+    background:#2a2a2a;
+    padding:20px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    flex-wrap:wrap;
+}
+
+.logo h1{
+    font-size:35px;
+}
+
+.logo p{
+    color:#bdbdbd;
+}
+
+nav{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    background:#7a7a7a;
+    padding:12px 18px;
+    border-radius:10px;
+    transition:.3s;
+}
+
+nav a:hover{
+    background:#1f1f1f;
+}
+
+/* CONTAINER */
+
+.container{
+    max-width:1100px;
+    margin:50px auto;
+    padding:20px;
+}
+
+.titulo{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.titulo h2{
+    font-size:45px;
+}
+
+.titulo p{
+    color:#d9d9d9;
+    margin-top:10px;
+}
+
+/* GRID */
+
+.contato-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.card{
+    background:#7a7a7a;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+
+.card h3{
+    margin-bottom:20px;
+    font-size:28px;
+}
+
+/* INFO */
+
+.info{
+    margin-bottom:20px;
+    padding:15px;
+    background:#5e5e5e;
+    border-radius:10px;
+}
+
+.info strong{
+    display:block;
+    margin-bottom:5px;
+}
+
+/* FORM */
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input,
+textarea{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#d9d9d9;
+    font-size:16px;
+}
+
+textarea{
+    resize:none;
+    height:150px;
+}
+
+button{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#1f1f1f;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:black;
+}
+
+/* MAPA */
+
+.mapa{
+    margin-top:30px;
+    background:#7a7a7a;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.mapa iframe{
+    width:100%;
+    height:300px;
+    border:none;
+    border-radius:15px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#2a2a2a;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .contato-grid{
+        grid-template-columns:1fr;
+    }
+
+    header{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav{
+        justify-content:center;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <h1>Loja do Mestre André</h1>
+        <p>Crie seu estilo</p>
+    </div>
+
+    <nav>
+        <a href="/">Início</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/produtos">Produtos</a>
+        <a href="/categorias">Categorias</a>
+        <a href="/clientes">Clientes</a>
+        <a href="/usuarios">Usuários</a>
+        <a href="/vendas">Vendas</a>
+        <a href="/contato">Contato</a>
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <div class="titulo">
+        <h2>Fale Conosco</h2>
+        <p>Entre em contato com nossa equipe</p>
+    </div>
+
+    <div class="contato-grid">
+
+        <div class="card">
+
+            <h3>Informações</h3>
+
+            <div class="info">
+                <strong>📍 Endereço</strong>
+                Rua das Roupas, 123 - São Paulo/SP
+            </div>
+
+            <div class="info">
+                <strong>📞 Telefone</strong>
+                (11) 99999-9999
+            </div>
+
+            <div class="info">
+                <strong>📧 E-mail</strong>
+                contato@lojadoandre.com
+            </div>
+
+            <div class="info">
+                <strong>🕒 Horário</strong>
+                Segunda à Sexta - 08h às 18h
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Enviar Mensagem</h3>
+
+            <form id="formContato">
+
+                <input type="text" placeholder="Seu nome" required>
+
+                <input type="email" placeholder="Seu e-mail" required>
+
+                <input type="text" placeholder="Assunto" required>
+
+                <textarea placeholder="Digite sua mensagem"></textarea>
+
+                <button type="submit">
+                    Enviar Mensagem
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="mapa">
+
+        <h3>Localização</h3>
+
+        <br>
+
+        <iframe
+        src="https://www.google.com/maps?q=São%20Paulo&output=embed">
+        </iframe>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Loja do Mestre André - Todos os direitos reservados
+</footer>
+
+<script>
+
+document.getElementById("formContato")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    alert("Mensagem enviada com sucesso!");
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg, #252525, #3E3E3E);
+    }
+
+    .login-container{
+      width:350px;
+      padding:40px;
+      background:#717171;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .login-container h1{
+      text-align:center;
+      color:#F2F2F2;
+      margin-bottom:30px;
+      font-size:32px;
+    }
+
+    .input-group{
+      margin-bottom:20px;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:8px;
+      color:#F2F2F2;
+      font-size:14px;
+    }
+
+    .input-group input{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:#A5A5A5;
+      color:#252525;
+      font-size:16px;
+      outline:none;
+      transition:0.3s;
+    }
+
+    .input-group input:focus{
+      background:#F2F2F2;
+      box-shadow:0 0 8px rgba(255,255,255,0.4);
+    }
+
+    .btn-login{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:#252525;
+      color:#F2F2F2;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    .btn-login:hover{
+      background:#3E3E3E;
+      transform:scale(1.02);
+    }
+
+    .message{
+      margin-top:15px;
+      text-align:center;
+      color:#F2F2F2;
+      font-size:14px;
+    }
+
+    .footer{
+      margin-top:20px;
+      text-align:center;
+      color:#F2F2F2;
+      font-size:13px;
+    }
+
+    .footer a{
+      color:#F2F2F2;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    .footer a:hover{
+      text-decoration:underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-container">
+    <h1>Login</h1>
+
+    <form id="loginForm"
+    method="POST"
+    action="/login">
+
+      
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          placeholder="Digite seu email"
+          required
+        >
+      </div>
+
+      <div class="input-group">
+        <label for="senha">Senha</label>
+        <input 
+          type="password" 
+          id="senha" 
+          placeholder="Digite sua senha"
+          required
+        >
+      </div>
+
+      <button type="submit" class="btn-login">
+        Entrar
+      </button>
+
+      <div class="message" id="message"></div>
+
+      <div class="footer">
+        Não possui conta?
+        <a href="#">Cadastrar</a>
+      </div>
+
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function(event){
+      event.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const senha = document.getElementById("senha").value;
+
+      if(email === "" || senha === ""){
+        message.textContent = "Preencha todos os campos!";
+        message.style.color = "#F2F2F2";
+      } else {
+        message.textContent = "Login realizado com sucesso!";
+        message.style.color = "#F2F2F2";
+      }
+    });
+  </script>
+
+</body>
+</html>

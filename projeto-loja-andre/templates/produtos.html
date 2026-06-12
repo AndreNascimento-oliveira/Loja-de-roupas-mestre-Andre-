@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja do mestre André</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(to right, #1f1f1f, #3b3b3b, #1f1f1f);
+      color:white;
+      min-height:100vh;
+      display:flex;
+    }
+
+    /* MENU LATERAL */
+
+    .sidebar{
+      width:260px;
+      background:#2a2a2a;
+      padding:30px 20px;
+      box-shadow:5px 0 20px rgba(0,0,0,0.3);
+    }
+
+    .logo{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    .logo h1{
+      font-size:38px;
+    }
+
+    .logo p{
+      color:#bdbdbd;
+      letter-spacing:2px;
+      margin-top:5px;
+    }
+
+    .menu{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    .menu button{
+      background:#7a7a7a;
+      border:none;
+      padding:16px;
+      border-radius:12px;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .menu button:hover{
+      background:#1f1f1f;
+      transform:translateX(5px);
+    }
+
+    /* CONTEÚDO */
+
+    .content{
+      flex:1;
+      padding:30px;
+    }
+
+    .topbar{
+      background:#7a7a7a;
+      padding:20px;
+      border-radius:20px;
+      margin-bottom:30px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.3);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:15px;
+    }
+
+    .topbar h2{
+      font-size:32px;
+    }
+
+    .search{
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      width:250px;
+      outline:none;
+      font-size:16px;
+      background:#d1d1d1;
+    }
+
+    /* GRID PRODUTOS */
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+      gap:25px;
+    }
+
+    .product-card{
+      background:#7a7a7a;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 10px 20px rgba(0,0,0,0.3);
+      transition:0.3s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .product-image{
+      height:250px;
+      background:#5f5f5f;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:70px;
+    }
+
+    .product-info{
+      padding:20px;
+    }
+
+    .product-info h3{
+      margin-bottom:10px;
+      font-size:24px;
+    }
+
+    .category{
+      color:#e0e0e0;
+      margin-bottom:15px;
+      font-size:15px;
+    }
+
+    .price{
+      font-size:28px;
+      font-weight:bold;
+      margin-bottom:20px;
+    }
+
+    .btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:#1f1f1f;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:black;
+    }
+
+    /* RESPONSIVO */
+
+    @media(max-width:900px){
+
+      body{
+        flex-direction:column;
+      }
+
+      .sidebar{
+        width:100%;
+      }
+
+      .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .search{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- MENU -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h1>Loja do mestre André</h1>
+      <p>Crie seu propio estilo</p>
+    </div>
+
+    <div class="menu">
+        <button>Dashboard</button>
+        <button>Produtos</button>
+        <button>Pedidos</button>
+        <button>Clientes</button>
+        <button>Sair</button>
+    </div>
+
+  </aside>
+
+  <!-- CONTEÚDO -->
+
+  <main class="content">
+
+    <div class="topbar">
+      <h2>Produtos</h2>
+
+      <input 
+        type="text" 
+        class="search" 
+        id="searchInput"
+        placeholder="Pesquisar produto..."
+      >
+    </div>
+
+    <!-- PRODUTOS -->
+
+    <div class="products" id="productsContainer">
+
+      <!-- PRODUTO 1 -->
+
+      <div class="product-card">
+
+        <div class="product-image">
+          👕
+        </div>
+
+        <div class="product-info">
+
+          <h3>Camiseta Oversized</h3>
+
+          <div class="category">
+            Masculino
+          </div>
+
+          <div class="price">
+            R$ 89,90
+          </div>
+
+          <button class="btn">
+            Comprar
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- PRODUTO 2 -->
+
+      <div class="product-card">
+
+        <div class="product-image">
+          🧥
+        </div>
+
+        <div class="product-info">
+
+          <h3>Jaqueta Jeans</h3>
+
+          <div class="category">
+            Feminino
+          </div>
+
+          <div class="price">
+            R$ 199,90
+          </div>
+
+          <button class="btn">
+            Comprar
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- PRODUTO 3 -->
+
+      <div class="product-card">
+
+        <div class="product-image">
+          👖
+        </div>
+
+        <div class="product-info">
+
+          <h3>Calça Cargo</h3>
+
+          <div class="category">
+            Streetwear
+          </div>
+
+          <div class="price">
+            R$ 149,90
+          </div>
+
+          <button class="btn">
+            Comprar
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- PRODUTO 4 -->
+
+      <div class="product-card">
+
+        <div class="product-image">
+          👟
+        </div>
+
+        <div class="product-info">
+
+          <h3>Tênis Urban</h3>
+
+          <div class="category">
+            Casual
+          </div>
+
+          <div class="price">
+            R$ 299,90
+          </div>
+
+          <button class="btn">
+            Comprar
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+
+    const searchInput = document.getElementById("searchInput");
+    const cards = document.querySelectorAll(".product-card");
+
+    searchInput.addEventListener("keyup", () => {
+
+      const value = searchInput.value.toLowerCase();
+
+      cards.forEach(card => {
+
+        const productName = card.querySelector("h3")
+        .innerText.toLowerCase();
+
+        if(productName.includes(value)){
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+
+      });
+
+    });
+
+    const buttons = document.querySelectorAll(".btn");
+
+    buttons.forEach(btn => {
+
+      btn.addEventListener("click", () => {
+
+        alert("Produto adicionado ao carrinho!");
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
